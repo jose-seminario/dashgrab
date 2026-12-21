@@ -1,0 +1,18 @@
+[package]
+name = "dashgrab"
+version = "0.1.0"
+edition = "2021"
+description = "Clean, ad-free video, photo and audio downloader built with Rust, Axum, yt-dlp, gallery-dl and ffmpeg."
+
+[dependencies]
+axum = "0.7"
+bytes = "1"
+futures-core = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower-http = { version = "0.5", features = ["cors", "fs"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "2", default-features = false }

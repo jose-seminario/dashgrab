@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dashgrab
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "2"
+      - key: MAX_FILESIZE
+        value: "250M"
+      - key: DOWNLOAD_TIMEOUT_SECS
+        value: "180"
+      - key: MAX_GALLERY_ITEMS
+        value: "20"
