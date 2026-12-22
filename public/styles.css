@@ -275,6 +275,15 @@ body {
   max-width: 48ch;
 }
 
+.supported-line {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  line-height: 1.55;
+  max-width: 58ch;
+}
+
 /* Conditional cold-start notice */
 .wake-notice {
   margin-top: 24px;

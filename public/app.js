@@ -8,8 +8,10 @@
       pageTitle: "DashGrab",
       headline: "Videos, fotos y audio en máxima calidad.",
       subtitle: "Sin anuncios, sin ventanas emergentes, sin rastreo.",
+      supportedLine: "Compatible en web: TikTok · YouTube · X · Reddit · Pinterest · Twitch · SoundCloud · Vimeo",
+      sitesList: "TikTok · YouTube · X · Reddit · Pinterest · Twitch · SoundCloud · Vimeo · Bluesky",
       urlLabel: "Enlace del video, foto o audio",
-      placeholder: "Pega un enlace de YouTube, TikTok, Instagram, Facebook, X…",
+      placeholder: "Pega un enlace de TikTok, YouTube, X, Reddit, Pinterest…",
       paste: "Pegar",
       clear: "Limpiar",
       videoTitle: "Descargar video",
@@ -30,6 +32,7 @@
       hintVideoAudio: "video o audio en máxima calidad",
       hintPhoto: "video, foto o carrusel en máxima calidad",
       hintAudioOnly: "audio en máxima calidad",
+      hintUseExt: "para IG y Facebook usa la extensión gratuita de abajo",
       invalidUrl: "Ese enlace no parece válido. Revisa que empiece por https://",
       emptyUrl: "Pega primero un enlace para descargar.",
       workingVideo: "Extrayendo en máxima calidad…",
@@ -75,8 +78,10 @@
       pageTitle: "DashGrab",
       headline: "Videos, photos & audio in max quality.",
       subtitle: "No ads, no pop-ups, no tracking.",
+      supportedLine: "Supported on web: TikTok · YouTube · X · Reddit · Pinterest · Twitch · SoundCloud · Vimeo",
+      sitesList: "TikTok · YouTube · X · Reddit · Pinterest · Twitch · SoundCloud · Vimeo · Bluesky",
       urlLabel: "Video, photo or audio link",
-      placeholder: "Paste a link from YouTube, TikTok, Instagram, Facebook, X…",
+      placeholder: "Paste a link from TikTok, YouTube, X, Reddit, Pinterest…",
       paste: "Paste",
       clear: "Clear",
       videoTitle: "Download video",
@@ -97,6 +102,7 @@
       hintVideoAudio: "video or audio in max quality",
       hintPhoto: "video, photo or carousel in max quality",
       hintAudioOnly: "audio in max quality",
+      hintUseExt: "for IG & Facebook, use the free extension below",
       invalidUrl: "That link does not look valid. Make sure it starts with https://",
       emptyUrl: "Paste a link first.",
       workingVideo: "Extracting in max quality…",
@@ -176,6 +182,8 @@
   var els = {
     headline: document.getElementById("headline"),
     subtitle: document.getElementById("subtitle"),
+    supportedLine: document.getElementById("supported-line"),
+    sitesList: document.getElementById("sites-list"),
     urlLabel: document.getElementById("url-label"),
     input: document.getElementById("url-input"),
     inputAction: document.getElementById("input-action-btn"),
@@ -234,6 +242,8 @@
     var d = t();
     els.headline.textContent = d.headline;
     els.subtitle.textContent = d.subtitle;
+    if (els.supportedLine) els.supportedLine.textContent = d.supportedLine;
+    if (els.sitesList) els.sitesList.textContent = d.sitesList;
     els.urlLabel.textContent = d.urlLabel;
     els.input.placeholder = d.placeholder;
     els.btnVideoTitle.textContent = d.videoTitle;
@@ -441,7 +451,9 @@
     els.platformIcon.innerHTML = ICONS[iconKey];
     els.platformName.textContent = res.label + " " + d.detectedSuffix;
 
-    if (res.hint === "audio_only") {
+    if (res.platform === "instagram" || res.platform === "facebook" || res.platform === "threads") {
+      els.platformHint.textContent = d.hintUseExt;
+    } else if (res.hint === "audio_only") {
       els.platformHint.textContent = d.hintAudioOnly;
     } else if (res.hint === "photo_possible") {
       els.platformHint.textContent = d.hintPhoto;
