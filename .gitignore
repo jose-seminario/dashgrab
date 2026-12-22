@@ -1,5 +1,6 @@
 /target
 *.zip
+!public/dashgrab-extension.zip
 .DS_Store
 Thumbs.db
 tmp/

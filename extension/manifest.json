@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "DashGrab — IG & Facebook",
+  "version": "1.0.0",
+  "description": "Descarga videos, Reels y fotos de Instagram y Facebook usando tu propia conexión. Sin anuncios ni rastreo.",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.fb.watch/*",
+    "*://*.cdninstagram.com/*",
+    "*://*.fbcdn.net/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DashGrab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

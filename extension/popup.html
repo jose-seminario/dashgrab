@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DashGrab</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="currentColor"/>
+          <circle cx="32" cy="14" r="3.4" class="mark-dot"/>
+          <path d="M32 21v21" class="mark-stroke" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M21 32.5L32 43.5l11-11" fill="none" class="mark-stroke" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 50.5h28" class="mark-stroke" stroke-width="4.6" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark">DashGrab</span>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="lang-btn" id="lang-toggle" title="ES / EN">ES</button>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Cambiar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="body">
+      <div class="status-row">
+        <span class="site-label" id="site-label">Buscando…</span>
+        <button type="button" class="rescan-btn" id="rescan-btn">Reescanear</button>
+      </div>
+
+      <p class="empty-msg" id="empty-msg" hidden></p>
+
+      <div class="results-wrap" id="results-wrap" hidden>
+        <button type="button" class="dl-all-btn" id="dl-all-btn" hidden></button>
+        <div class="grid" id="grid"></div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-note">Usa tu propia conexión · Sin anuncios</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

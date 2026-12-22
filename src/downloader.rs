@@ -511,7 +511,13 @@ async fn run_command(bin: &str, args: &[&str], timeout_secs: u64) -> Result<CmdO
 
 fn classify_error(stderr: &str) -> DownloadError {
     let lower = stderr.to_lowercase();
-    let code = if lower.contains("sign in to confirm")
+    let code = if lower.contains("429")
+        || lower.contains("too many requests")
+        || lower.contains("rate-limit")
+        || lower.contains("rate limit")
+    {
+        "rate_limited"
+    } else if lower.contains("sign in to confirm")
         || lower.contains("not a bot")
         || lower.contains("captcha")
         || lower.contains("challenge")

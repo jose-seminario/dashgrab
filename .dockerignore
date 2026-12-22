@@ -1,4 +1,5 @@
 target/
 .git/
 *.zip
+!public/dashgrab-extension.zip
 README.md

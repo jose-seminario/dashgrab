@@ -45,12 +45,17 @@
       galleryDownloadItem: "Descargar",
       galleryDownloading: "Bajando…",
       galleryVideoTag: "VIDEO",
+      extDownload: "Descargar extensión",
+      extNote: "solo para IG y Facebook · PC",
+      extGuide: "Guía de instalación",
       errors: {
         empty_url: "Pega primero un enlace.",
         invalid_url: "El enlace no es válido.",
         invalid_mode: "Opción de descarga no válida.",
         server_busy: "El servidor está atendiendo otras descargas. Intenta en unos segundos.",
         gallery_expired: "Esta galería expiró por tiempo. Vuelve a pulsar Descargar video.",
+        rate_limited:
+          "Esta red social limitó temporalmente la IP compartida del servidor gratuito (error 429). Para Instagram o Facebook usa la extensión gratuita aquí abajo.",
         bot_check:
           "Esta red social pidió verificación anti-bot al servidor gratuito. Suele pasar con YouTube o Instagram en la nube; TikTok, X y Reddit suelen ir normal.",
         private_or_login:
@@ -107,12 +112,17 @@
       galleryDownloadItem: "Download",
       galleryDownloading: "Saving…",
       galleryVideoTag: "VIDEO",
+      extDownload: "Download extension",
+      extNote: "IG & Facebook only · PC",
+      extGuide: "Install guide",
       errors: {
         empty_url: "Paste a link first.",
         invalid_url: "Invalid link.",
         invalid_mode: "Invalid download mode.",
         server_busy: "The server is busy with other downloads. Try again in a few seconds.",
         gallery_expired: "This gallery expired. Click Download video again.",
+        rate_limited:
+          "This network temporarily rate-limited the free server's shared IP (HTTP 429). For Instagram or Facebook, use the free extension below.",
         bot_check:
           "This network asked the free cloud server for an anti-bot check. This happens sometimes on YouTube or Instagram; TikTok, X and Reddit usually work fine.",
         private_or_login:
@@ -194,6 +204,9 @@
     galleryAllBtn: document.getElementById("gallery-all-btn"),
     galleryAllText: document.getElementById("gallery-all-text"),
     galleryGrid: document.getElementById("gallery-grid"),
+    extDownloadText: document.getElementById("ext-download-text"),
+    extNote: document.getElementById("ext-note"),
+    extGuideText: document.getElementById("ext-guide-text"),
     langBtns: document.querySelectorAll(".lang-btn"),
     form: document.getElementById("grab-form")
   };
@@ -229,6 +242,9 @@
     els.btnAudioMeta.textContent = d.audioMeta;
     els.wakeNoticeText.textContent = d.wakeBanner;
     els.footnote.textContent = d.footnote;
+    if (els.extDownloadText) els.extDownloadText.textContent = d.extDownload;
+    if (els.extNote) els.extNote.textContent = d.extNote;
+    if (els.extGuideText) els.extGuideText.textContent = d.extGuide;
 
     els.langBtns.forEach(function (btn) {
       var active = btn.getAttribute("data-lang") === lang;
